@@ -1,0 +1,78 @@
+name: Defect
+description: Report a bug found while testing Microblog.
+title: "[Defect] "
+labels: ["defect"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One defect per issue. Add a `sev:*`, `area:*` and `technique:*` label after creating it.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - High — crash, data loss, security, or core feature broken
+        - Medium — feature works incorrectly, workaround exists
+        - Low — cosmetic or edge case with no real impact
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - API
+        - Web UI
+        - Model
+        - Build / environment
+    validations:
+      required: true
+  - type: dropdown
+    id: technique
+    attributes:
+      label: Found with
+      options:
+        - Boundary value analysis
+        - Equivalence partitioning
+        - Decision table
+        - State transition
+        - Exploratory testing
+        - Automated test failure
+        - Environment / setup
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact requests, inputs or clicks. A curl command is ideal for API defects.
+      placeholder: |
+        1. POST /api/users with Content-Type: application/json and body `null`
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Status code, error message, traceback excerpt.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Python 3.12, SQLite, commit abc1234"
+  - type: input
+    id: test_ref
+    attributes:
+      label: Test reference
+      description: Manual test case ID and/or automated test that exposes it (xfail until fixed).
+      placeholder: "TC-API-07 / tests/api/test_users.py::test_create_user_null_body"

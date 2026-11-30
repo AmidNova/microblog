@@ -1,0 +1,47 @@
+name: Task
+description: A unit of project work (tests, CI, docs, TDD feature).
+title: "[Task] "
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - test
+        - feat (TDD)
+        - ci
+        - docs
+        - chore
+    validations:
+      required: true
+  - type: dropdown
+    id: deliverable
+    attributes:
+      label: Deliverable
+      multiple: true
+      options:
+        - D1 Manual test plan
+        - D2 Test automation
+        - D3 CI/CD
+        - D4 Quality metrics
+        - D5 TDD/BDD
+        - D6 Documentation
+        - D7 Presentation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs to be done
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      value: |
+        - [ ] Code / tests merged to main through a reviewed PR
+        - [ ] CI green
+        - [ ] Notion task updated
+    validations:
+      required: true

@@ -1,0 +1,21 @@
+defect	d73a4a	Bug found in Microblog
+test	0e8a16	New or updated tests
+tdd	5319e7	Feature built with Red -> Green -> Refactor
+bdd	c5def5	Gherkin scenarios / pytest-bdd
+ci	fbca04	GitHub Actions pipeline
+docs	0075ca	Documentation and reports
+chore	cfd3d7	Tooling, config, dependencies
+sev:high	b60205	Crash, data loss, security, core feature broken
+sev:medium	d93f0b	Wrong behaviour, workaround exists
+sev:low	fef2c0	Cosmetic or harmless edge case
+area:api	1d76db	REST API (/api)
+area:ui	bfd4f2	Web pages, forms, templates
+area:model	f9d0c4	SQLAlchemy models and business rules
+area:build	8b6c5c	Build, dependencies, Docker, environment
+technique:bva	ededed	Found with boundary value analysis
+technique:ep	ededed	Found with equivalence partitioning
+technique:decision-table	ededed	Found with a decision table
+technique:state-transition	ededed	Found with state transition testing
+technique:exploratory	ededed	Found during exploratory testing
+status:xfail	e99695	Failing test written, fix pending
+status:blocked	000000	Waiting on something else
